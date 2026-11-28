@@ -48,7 +48,7 @@ When authoring SOPs or other workspace documents, omit references to `ASSISTANT.
 
 Describe each linked file's scope. For example, use “Todoist: task creation permissions and due-date defaults” as the index description, and maintain the actual permissions and defaults in the rule file.
 
-Keep an `AGENTS.md` index in each of `rules/`, `memories/`, `data/`, and `scripts/`. List the files and system subfolders that exist, with relative links and short descriptions of their purpose. Include both system-specific and top-level scripts in the scripts index. Update the appropriate index when adding, moving, or removing a file, and repair affected links. Keep detailed information in one authoritative place.
+Keep an `AGENTS.md` index in each of `rules/`, `memories/`, `data/`, and `scripts/`. List the files and system subfolders that exist, with relative links and short descriptions of their purpose; a system subfolder may delegate its per-file inventory to its own `AGENTS.md` linked from the parent index. Update the appropriate index when adding, moving, or removing a file, and repair affected links. Keep detailed information in one authoritative place.
 
 ## Use rules to govern your behavior
 

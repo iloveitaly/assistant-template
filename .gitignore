@@ -2,6 +2,8 @@
 *.mp4
 .DS_Store
 .envrc
+mise.local.toml
+.mise.local.toml
 
 # MCP client configs
 /.agents/mcp_config.json

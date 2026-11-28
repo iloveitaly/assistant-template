@@ -8,23 +8,19 @@ CLIENTS := "opencode,claude code,antigravity,codex,cursor"
 default:
     @just --list
 
-# configure the repository's MCP clients
-# setup prerequisites: node, uv, pnpx, and the local mcp-add checkout above
-# stdio MCPs also require their referenced local checkouts, apps, or browser services
+# setup prerequisites: node, uv, browse, and the local mcp-add checkout above
+# stdio MCPs also require their referenced local checkouts, apps, or paired browser extension
 # HTTP connector authentication is completed in each selected client; setup registers MCPs without starting desktop apps
-setup: setup-mcp
+alias setup := setup-mcp
 
+# configure the repository's MCP clients
 setup-mcp:
 	{{MCP_ADD}} --name todoist --type http --url https://ai.todoist.net/mcp --scope project --clients "{{CLIENTS}}"
 	{{MCP_ADD}} --name beeper --type http --url http://localhost:23373/v0/mcp --headers "Authorization=Bearer ${BEEPER_MCP_KEY}" --scope project --clients "{{CLIENTS}}"
-	{{MCP_ADD}} --name imcp --type stdio --command /Applications/iMCP.app/Contents/MacOS/imcp-server --scope project --clients "{{CLIENTS}}"
+	{{MCP_ADD}} --name imcp --type stdio --command /Applications/iMCP.app/Contents/MacOS/imcp-server --env "IMCP_CLIENT_CREDENTIAL=${IMCP_CLIENT_CREDENTIAL:?Set IMCP_CLIENT_CREDENTIAL before running setup}" --scope project --clients "{{CLIENTS}}"
 	{{MCP_ADD}} --name superhuman-mail --type http --url https://mcp.mail.superhuman.com/mcp --scope project --clients "{{CLIENTS}}"
+	{{MCP_ADD}} --name browse --type stdio --command "browse mcp" --scope project --clients "{{CLIENTS}}"
 	{{MCP_ADD}} --name amazon-shopping --type stdio --command "uv --directory /Users/mike/Projects/mcp/amazon-shopping-mcp run --extra camoufox amazon-mcp" --env "AMAZON_BROWSER_BACKEND=camoufox" --scope project --clients "{{CLIENTS}}"
-	{{MCP_ADD}} --name browsermcp --type stdio --command "pnpx @browsermcp/mcp@latest" --scope project --clients "{{CLIENTS}}"
-	{{MCP_ADD}} --name slack --type stdio --command "pnpx @jtalk22/slack-mcp" --scope project --clients "{{CLIENTS}}"
-	{{MCP_ADD}} --name chrome-devtools --type stdio --command "pnpx chrome-devtools-mcp" --scope project --clients "opencode,claude code,antigravity,codex"
-	{{MCP_ADD}} --name facebook-marketplace --type stdio --command "node /Users/mike/Projects/ai/personal-assistant/mcps/facebook-marketplace-mcp/dist/index.js" --env "CHROME_PROFILE=Profile 12" --scope project --clients "{{CLIENTS}}"
-	{{MCP_ADD}} --name camofox-browser --type stdio --command "pnpx @askjo/camofox-browser-mcp" --scope project --clients "{{CLIENTS}}"
 	{{MCP_ADD}} --name costco --type stdio --command "uv --directory /Users/mike/Projects/ai/costco-mcp run costco-mcp-server" --scope project --clients "{{CLIENTS}}"
 
 # remove local caches and temporary files

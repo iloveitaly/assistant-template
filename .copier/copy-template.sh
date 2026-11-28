@@ -5,7 +5,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 cd "$ROOT_DIR"
 
-EX_REPO="${1:-/Users/mike/Projects/ai/personal-assistant}"
+EX_REPO="${1:-$(cd "$ROOT_DIR/../personal-assistant" && pwd)}"
 
 if [ ! -d "$EX_REPO" ]; then
     echo "Error: Source repo directory not found at $EX_REPO" >&2

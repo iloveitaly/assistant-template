@@ -85,6 +85,24 @@ def test_validator_detects_inventory_and_naming_drift(tmp_path):
     assert any("lowercase, hyphenated" in error for error in errors)
 
 
+def test_validator_supports_delegated_subfolder_indexes(tmp_path):
+    write(tmp_path, "rules/AGENTS.md", "# Index\n")
+    write(tmp_path, "memories/AGENTS.md", "# Index\n")
+    write(tmp_path, "data/AGENTS.md", "[Costco](costco/AGENTS.md)\n")
+    write(tmp_path, "data/costco/AGENTS.md", "[Online](online.jsonl)\n[Leak](../amazon/orders.jsonl)\n")
+    write(tmp_path, "data/costco/online.jsonl", "{}\n")
+    write(tmp_path, "data/amazon/orders.jsonl", "{}\n")
+    write(tmp_path, "scripts/AGENTS.md", "[GitHub](github/AGENTS.md)\n")
+    write(tmp_path, "scripts/github/AGENTS.md", "[List](list_prs.py)\n")
+    write(tmp_path, "scripts/github/list_prs.py", "")
+    write(tmp_path, "scripts/orphan/AGENTS.md", "# Unlinked\n")
+    errors = validator.validate_folder(tmp_path)
+    assert errors == [
+        "data/AGENTS.md: unindexed file amazon/orders.jsonl",
+        "scripts/AGENTS.md: unindexed file orphan/AGENTS.md",
+    ]
+
+
 def test_python_instructions_filter_excludes_app_rules():
     source = """Use pathlib and explicit types.
 - **NEVER** git commit changes. Always let me run any git commands which are not read-only.

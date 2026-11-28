@@ -64,6 +64,23 @@ def local_links(file: Path) -> list[tuple[int, Path]]:
     return links
 
 
+def indexed_files(
+    index: Path,
+    targets_by_file: dict[Path, set[Path]],
+    seen: set[Path] | None = None,
+) -> set[Path]:
+    "Return files indexed by an AGENTS.md file and its linked subfolder indexes"
+
+    visited = (seen or set()) | {index}
+    scope = index.parent
+    indexed = {target for target in targets_by_file.get(index, set()) if target.is_relative_to(scope)}
+    for target in list(indexed):
+        if target in visited or target.name != "AGENTS.md" or not target.is_file():
+            continue
+        indexed |= indexed_files(target, targets_by_file, visited)
+    return indexed
+
+
 def validate_folder(root: Path) -> list[str]:
     "Find missing local targets, unindexed files, and naming drift"
 
@@ -85,9 +102,11 @@ def validate_folder(root: Path) -> list[str]:
         if not index.is_file():
             errors.append(f"{name}/AGENTS.md: missing folder index")
             continue
-        indexed = targets_by_file.get(index, set())
+        indexed = indexed_files(index, targets_by_file)
         for file in sorted((root / name).rglob("*")):
-            if not file.is_file() or file == index or file.suffix not in suffixes:
+            if not file.is_file() or file == index:
+                continue
+            if file.suffix not in suffixes and file.name != "AGENTS.md":
                 continue
             if file.resolve() not in indexed:
                 errors.append(f"{name}/AGENTS.md: unindexed file {file.relative_to(root / name)}")
