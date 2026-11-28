@@ -5,7 +5,7 @@ Follow [Python guidance](../PYTHON.md) when editing Python scripts. Scripts are 
 | Path | Purpose |
 |---|---|
 | [cleanup_assistant_workspace.py](cleanup_assistant_workspace.py) | Remove known caches and temporary files |
-| [validate_assistant_folder_links.py](validate_assistant_folder_links.py) | Check local Markdown links, inventories, naming, and cron prompt paths |
+| [validate_assistant_folder_links.py](validate_assistant_folder_links.py) | Check local Markdown links, inventories, and naming |
 
 ## Workspace maintenance
 

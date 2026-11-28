@@ -14,9 +14,8 @@ _message_after_copy: |
   Next steps:
 
     1. Configure MCP server connections in Justfile (`just setup-mcp`).
-    2. Configure scheduled tasks in cron.yml (see cron.example.yml for examples).
-    3. Run `just validate` to verify Markdown links and folder indexes.
-    4. Review ASSISTANT.md and PYTHON.md for workspace architecture and coding guidelines.
+    2. Run `just validate` to verify Markdown links and folder indexes.
+    3. Review ASSISTANT.md and PYTHON.md for workspace architecture and coding guidelines.
 
 assistant_description:
   type: str

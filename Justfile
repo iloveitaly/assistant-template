@@ -31,7 +31,7 @@ setup-mcp:
 cleanup:
     ./scripts/cleanup_assistant_workspace.py
 
-# verify local Markdown links, folder inventories, and configured prompt paths
+# verify local Markdown links, folder inventories, and naming
 validate:
     ./scripts/validate_assistant_folder_links.py
 

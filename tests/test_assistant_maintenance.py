@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.13"
-# dependencies = ["pytest>=8,<10", "cyclopts>=5.1,<6", "markdown-it-py>=3,<5", "pyyaml>=6,<7"]
+# dependencies = ["pytest>=8,<10", "cyclopts>=5.1,<6", "markdown-it-py>=3,<5"]
 # ///
 
 "Regression checks for cleanup boundaries and assistant document validation"
@@ -76,15 +76,13 @@ def test_markdown_parser_checks_reference_links_and_ignores_examples(tmp_path):
     assert [path for _, path in links] == [target, tmp_path / "absent.md"]
 
 
-def test_validator_detects_inventory_naming_and_prompt_drift(tmp_path):
+def test_validator_detects_inventory_and_naming_drift(tmp_path):
     for folder in validator.INVENTORY_SUFFIXES:
         write(tmp_path, f"{folder}/AGENTS.md", "# Index\n")
     write(tmp_path, "memories/Unindexed.md", "# Context\n")
-    write(tmp_path, "cron.yml", "review:\n  recurrence: daily\n  prompt: sops/missing.md\n")
     errors = validator.validate_folder(tmp_path)
     assert any("unindexed file Unindexed.md" in error for error in errors)
     assert any("lowercase, hyphenated" in error for error in errors)
-    assert any("missing prompt sops/missing.md" in error for error in errors)
 
 
 def test_python_instructions_filter_excludes_app_rules():

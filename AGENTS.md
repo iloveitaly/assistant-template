@@ -8,4 +8,4 @@
 - [Rules](rules/AGENTS.md): System constraints and authoring guidance
 - [Memories](memories/AGENTS.md): Factual context, recorded preferences, and process state
 - [Data](data/AGENTS.md): System-derived files, formats, authority, and provenance
-- [Scripts](scripts/AGENTS.md): Deterministic helpers and scheduled commands
+- [Scripts](scripts/AGENTS.md): Deterministic helpers

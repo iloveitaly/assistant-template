@@ -35,7 +35,6 @@ scripts/             # system subfolders and general-purpose helpers
     save_orders.py
   validate_assistant_folder_links.py
 Justfile             # setup, cleanup, and validation commands
-cron.yml             # scheduled job definitions (recurrence, commands or prompts, and optional timeouts)
 tmp/                 # local temporary runtime files
 ```
 
@@ -93,7 +92,7 @@ Include only applicable sections and fields. Keep operating instructions in the 
 
 ### Job status indicator
 
-When executing an SOP or scheduled prompt job, conclude the final response with a dedicated status line:
+When executing an SOP, conclude the final response with a dedicated status line:
 
 - `JOB_STATUS: SUCCESS` when all steps completed successfully or met completion criteria, including clean checks where no actions were needed.
 - `JOB_STATUS: FAILED: <reason>` when stopping early due to a system check failure, missing or failing MCP, unrecoverable tool error, or unmet completion criteria.
@@ -147,13 +146,9 @@ Keep these commands in the top-level `Justfile`:
 | `just` | List available repository commands |
 | `just setup` | Configure MCPs and other state required by the repository |
 | `just cleanup` | Remove lingering caches and temporary entries in `tmp/` |
-| `just validate` | Check local Markdown links, folder inventories, naming, and cron prompt paths |
+| `just validate` | Check local Markdown links, folder inventories, and naming |
 
 Run these commands from the project root. Keep MCP registrations and client selection in `setup`, and apply registrations through `mcp-add`. Leave generated client configuration files alone. Document required environment variables and supporting processes alongside the relevant command.
-
-## Maintain scheduled jobs in cron.yml
-
-Keep job definitions in the top-level [cron.yml](cron.yml) and reusable job logic in `scripts/`. Each job has a stable name, a `recurrence` (with optional `every`), an optional `timeout_seconds`, and exactly one of `command` or `prompt` referencing an existing Markdown SOP. Keep configured jobs explicit; do not independently discover SOPs.
 
 ## Check your changes
 

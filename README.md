@@ -42,12 +42,11 @@ Here are the key tools and features provided:
    - `just setup`: Configures MCP servers via `setup-mcp`.
    - `just setup-mcp`: Adds and registers MCP servers across client configurations (`opencode`, `claude code`, `antigravity`, `codex`, `cursor`) via `mcp-add`.
    - `just cleanup`: Purges workspace caches and temporary files in `tmp/`.
-   - `just validate`: Verifies local Markdown links, folder inventories, and cron prompt paths.
+   - `just validate`: Verifies local Markdown links, folder inventories, and naming.
    - `just test-maintenance`: Verifies cleanup boundaries, document validation, and `PYTHON.md` filter rules with temporary fixtures.
-5. **`cron.yml` & `cron.example.yml`**: Scheduled job definitions (recurrence, optional `every`, command or Markdown prompt references, and optional timeouts).
-6. **`mise.toml` & `pytest.ini`**: Automatic tool version management (`python = "latest"`, `uv = "latest"`), Camofox browser MCP environment defaults, and `pytest` discovery scoped to `tests/`.
-7. **Default rules (`rules/browser-submissions.md`)**: Shared behavioral constraint requiring GUI-only document attachment and external form submissions when using browser MCPs.
-8. **Template Automation (`.copier/`)**:
+5. **`mise.toml` & `pytest.ini`**: Automatic tool version management (`python = "latest"`, `uv = "latest"`), Camofox browser MCP environment defaults, and `pytest` discovery scoped to `tests/`.
+6. **Default rules (`rules/browser-submissions.md`)**: Shared behavioral constraint requiring GUI-only document attachment and external form submissions when using browser MCPs.
+7. **Template Automation (`.copier/`)**:
    - `.copier/generate-python-instructions.sh` & `.copier/python-instructions.sed`: Downloads upstream LLM rules into an isolated temporary folder and filters out web-app-only and conflicting Git rules when generating `PYTHON.md`.
    - `.copier/copy-template.sh`: Pulls updated core files, maintenance scripts, and test suites from reference repositories.
 

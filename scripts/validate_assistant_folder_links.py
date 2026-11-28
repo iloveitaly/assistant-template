@@ -1,10 +1,10 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.13"
-# dependencies = ["cyclopts>=5.1,<6", "markdown-it-py>=3,<5", "pyyaml>=6,<7"]
+# dependencies = ["cyclopts>=5.1,<6", "markdown-it-py>=3,<5"]
 # ///
 
-"""Check assistant Markdown links, folder inventories, and cron prompt paths.
+"""Check assistant Markdown links, folder inventories, and naming.
 
 Usage: ./scripts/validate_assistant_folder_links.py
 
@@ -18,7 +18,6 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-import yaml
 from cyclopts import App
 from markdown_it import MarkdownIt
 
@@ -66,7 +65,7 @@ def local_links(file: Path) -> list[tuple[int, Path]]:
 
 
 def validate_folder(root: Path) -> list[str]:
-    "Find missing local targets, unindexed files, naming drift, and missing prompts"
+    "Find missing local targets, unindexed files, and naming drift"
 
     root = root.resolve()
     errors = []
@@ -92,11 +91,6 @@ def validate_folder(root: Path) -> list[str]:
                 continue
             if file.resolve() not in indexed:
                 errors.append(f"{name}/AGENTS.md: unindexed file {file.relative_to(root / name)}")
-    config = root / "cron.yml"
-    if config.is_file():
-        for name, job in (yaml.safe_load(config.read_text()) or {}).items():
-            if "prompt" in job and not (root / job["prompt"]).is_file():
-                errors.append(f"cron.yml: {name}: missing prompt {job['prompt']}")
     return errors
 
 
@@ -106,7 +100,7 @@ def main() -> None:
         message = "\n".join(errors)
         print(f"\033[31m{message}\033[0m" if sys.stdout.isatty() else message)
         raise SystemExit(1)
-    message = f"Validated {len(markdown_files(WORKING_DIRECTORY))} Markdown files, folder inventories, and cron prompts."
+    message = f"Validated {len(markdown_files(WORKING_DIRECTORY))} Markdown files and folder inventories."
     print(f"\033[32m{message}\033[0m" if sys.stdout.isatty() else message)
 
 
