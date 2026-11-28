@@ -45,7 +45,7 @@ Here are the key tools and features provided:
    - `just validate`: Verifies local Markdown links, folder inventories (including delegated subfolder indexes), and naming.
    - `just test-maintenance`: Verifies cleanup boundaries, document validation, and `PYTHON.md` filter rules with temporary fixtures.
 5. **`mise.toml` & `pytest.ini`**: Automatic tool version management (`python = "latest"`, `uv = "latest"`), local secret isolation via gitignored `mise.local.toml`, and `pytest` discovery scoped to `tests/`.
-6. **Default rules (`rules/`)**: Shared cross-cutting constraints covering persistent memory/data boundaries, chat privacy, relative date resolution, async sub-agent turn handling ([`rules/general.md`](./rules/general.md)), end-of-task improvement proposals ([`rules/reflection.md`](./rules/reflection.md)), and GUI-only browser submissions ([`rules/browser-submissions.md`](./rules/browser-submissions.md)).
+6. **Default rules (`rules/`)**: Shared cross-cutting constraints covering persistent memory/data boundaries, private data lookup limits, relative date resolution, async sub-agent turn handling ([`rules/general.md`](./rules/general.md)), end-of-task improvement proposals ([`rules/reflection.md`](./rules/reflection.md)), and GUI-only browser submissions ([`rules/browser-submissions.md`](./rules/browser-submissions.md)).
 7. **Template Automation (`.copier/`)**:
    - `.copier/generate-python-instructions.sh` & `.copier/python-instructions.sed`: Downloads upstream LLM rules into an isolated temporary folder and filters out web-app-only and conflicting Git rules when generating `PYTHON.md`.
    - `.copier/copy-template.sh`: Pulls updated core files, maintenance scripts, and test suites from reference repositories.

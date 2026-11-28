@@ -7,15 +7,15 @@ Apply at the end of a multi-step task across all systems. Stay silent when none 
 Append a short *"Worth codifying?"* note after delivering the task result **only** when at least one of these happened in the session:
 
 - **User course-correction**: The user corrected a wrong assumption, tool/CLI choice, skill match, or workflow boundary.
-- **Undocumented system or API gotcha**: Completing the work uncovered a non-obvious API version split, auth restriction, environment requirement, or billing gate that took multiple calls to diagnose.
-- **Repeated ad-hoc scripting**: Two or more one-off `scratch/` or `tmp/` scripts were written for the same system or API in one conversation.
-- **Cross-repo pattern**: Work across multiple tasks or repositories exposed a recurring defect or improvement that belongs upstream in a shared template (such as `iloveitaly/assistant-template`) or shared skill.
+- **Undocumented system or API gotcha**: Completing the work uncovered a non-obvious API behavior, authentication constraint, rate/pagination limit, or environment requirement that took multiple attempts to diagnose.
+- **Repeated ad-hoc scripting**: Two or more one-off commands or temporary scripts were written for the same mechanical operation in one conversation.
+- **Template or shared-skill gap**: Completing the task exposed a generalizable workflow, validation, or tooling improvement that belongs upstream in the workspace template or a shared skill rather than only in this repository.
 
 ## Routing and guardrails
 
 - Map each proposed change to its single authoritative home per [ASSISTANT.md](../ASSISTANT.md):
   - Standing behavioral constraint or system gotcha: `rules/<concern>.md` (indexed in [rules/AGENTS.md](AGENTS.md))
-  - Dated account context, preference, or external bug: `memories/<concern>.md` (indexed in [memories/AGENTS.md](../memories/AGENTS.md))
+  - Dated factual context, recorded preference, or process state: `memories/<concern>.md` (indexed in [memories/AGENTS.md](../memories/AGENTS.md))
   - Reusable deterministic helper: `scripts/<system>/<operation>.py` (indexed in [scripts/AGENTS.md](../scripts/AGENTS.md))
   - Ordered repeatable workflow: `sops/<workflow>.md`
   - Template or shared-skill fix: upstream repository change

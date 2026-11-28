@@ -27,12 +27,10 @@ memories/            # factual context and process state
 sops/                # procedures explicitly invoked by the user
 data/                # non-Markdown files derived from external systems
   AGENTS.md          # index of system data files and reading guidance
-  amazon/
-    order_history.jsonl
+  <system>/          # one subfolder per source system
 scripts/             # system subfolders and general-purpose helpers
   AGENTS.md          # index of available scripts
-  amazon/
-    save_orders.py
+  <system>/          # helpers scoped to a source system
   validate_assistant_folder_links.py
 Justfile             # setup, cleanup, and validation commands
 tmp/                 # local temporary runtime files
@@ -46,7 +44,7 @@ Keep the root `AGENTS.md` concise: link to `ASSISTANT.md`, the general rules, an
 
 When authoring SOPs or other workspace documents, omit references to `ASSISTANT.md` and other files already referenced by the applicable `AGENTS.md` files. The agent has already loaded those instructions and references. Include only additional references needed for the task.
 
-Describe each linked file's scope. For example, use “Todoist: task creation permissions and due-date defaults” as the index description, and maintain the actual permissions and defaults in the rule file.
+Describe each linked file's scope. For example, use “Calendar: event ownership and scheduling defaults” as the index description, and maintain the actual permissions and defaults in the rule file.
 
 Keep an `AGENTS.md` index in each of `rules/`, `memories/`, `data/`, and `scripts/`. List the files and system subfolders that exist, with relative links and short descriptions of their purpose; a system subfolder may delegate its per-file inventory to its own `AGENTS.md` linked from the parent index. Update the appropriate index when adding, moving, or removing a file, and repair affected links. Keep detailed information in one authoritative place.
 
@@ -56,17 +54,17 @@ Apply the relevant rules during both documented procedures and ad-hoc requests. 
 
 When maintaining rules, use one file per system or concern and follow `rules/AGENTS.md`. Write short, enforceable instructions. Keep ordered workflow steps in an SOP and factual context in memories.
 
-Classify information by its purpose. A birthday is a fact even though it stays the same. A recorded preference is factual context; an instruction governing how you act on that preference is a rule. When a rule depends on a stored fact, link to its authoritative location.
+Classify information by its purpose. An account identifier or renewal date is a fact even though it stays the same. A recorded preference is factual context; an instruction governing how you act on that preference is a rule. When a rule depends on a stored fact, link to its authoritative location.
 
 Link from SOPs to additional rules not already referenced by the applicable `AGENTS.md` files. Keep rules applicable on their own, without dependencies on or indexes of particular SOPs.
 
 ## Use memories for facts and process state
 
-Use `memories/AGENTS.md` to find factual context and the current state of ongoing work. The indexed files can contain stable facts, recorded preferences, relationships, changing circumstances, and cursors. Keep the facts and state values in those files; use the index to describe what each file holds.
+Use `memories/AGENTS.md` to find factual context and the current state of ongoing work. The indexed files can contain stable facts, recorded preferences, domain entities, changing circumstances, and checkpoints or cursors. Keep the facts and state values in those files; use the index to describe what each file holds.
 
 When maintaining a memory, attach sources and dates to information that may change or need verification. State when a fact was observed or confirmed. Recheck information when its age or a known change matters to the task. Label uncertainty and conflicting information, and retain enough source detail to resolve it. Keep standing behavioral instructions in rules.
 
-Treat a cursor as a record of completed work. When following a provided SOP, use its definition of fields such as `last_checked_at` and verify the required results before advancing them. Store current values in the memory and update instructions in the SOP. A reference to an owning SOP identifies the process; it does not authorize loading that SOP. Add persistent state only when the process needs it.
+Treat a cursor or checkpoint as a record of completed work. When following a provided SOP, use its definition of state fields (such as `last_checked_at` or a processed record ID) and verify the required results before advancing them. Store current values in the memory and update instructions in the SOP. A reference to an owning SOP identifies the process; it does not authorize loading that SOP. Add persistent state only when the process needs it.
 
 ## Follow and maintain SOPs
 
@@ -86,7 +84,7 @@ When asked to create or edit an SOP, use ordinary Markdown sections:
 | Partial failure | What stops, what can continue independently, and how to account for completed actions |
 | Procedure | Ordered steps, grouped into phases when useful |
 
-Define completion through results you can verify. For example, a message-review SOP can require complete retrieval of the requested interval and delivery of the review before advancing its cursor. Specify which failures leave the cursor unchanged and how to revisit unfinished work. For workflows that change an external system, explain how a retry avoids repeating actions already completed.
+Define completion through results you can verify. For example, a sync or review SOP can require complete retrieval of the requested scope and delivery of the output before advancing its checkpoint. Specify which failures leave saved state unchanged and how to revisit unfinished work. For workflows that change an external system, explain how a retry avoids repeating actions already completed.
 
 Include only applicable sections and fields. Keep operating instructions in the Markdown body. Add frontmatter only when a concrete tool consumes metadata such as a description or system name.
 
@@ -119,7 +117,7 @@ Use the commit message `Update memories`. Preserve unrelated staged and unstaged
 
 ## Store system data in `data/`
 
-Store non-Markdown files derived from external systems in `data/`. Use a subfolder named for each source system, such as `data/amazon/order_history.jsonl`. JSON, JSONL, PDFs, and other exported or extracted files belong in the corresponding system's subfolder. The folder's `AGENTS.md` holds its index and reading guidance.
+Store non-Markdown files derived from external systems in `data/`. Use a subfolder named for each source system, such as `data/<system>/records.jsonl`. JSON, JSONL, CSVs, PDFs, and other exported or extracted files belong in the corresponding system's subfolder. The folder's `AGENTS.md` holds its index and reading guidance.
 
 Index system subfolders and data files in `data/AGENTS.md`. Describe file formats, naming conventions, authoritative sources, and provenance alongside the relevant entries so data can be read without loading an SOP. Put ordered update steps in the owning SOP; references to that SOP identify it without invoking it. Link to the state file when applicable.
 
@@ -129,11 +127,11 @@ Use structured records for routine queries. Check the original when a value is d
 
 ## Use scripts for deterministic work
 
-Use `scripts/AGENTS.md` to locate helpers for operations such as paging, cursor conversion, and parsing. Follow the inputs, outputs, and failure behavior documented in the script or the provided SOP.
+Use `scripts/AGENTS.md` to locate helpers for operations such as pagination, normalization, validation, and parsing. Follow the inputs, outputs, and failure behavior documented in the script or the provided SOP.
 
-Organize system-specific scripts in a subfolder named for that system, using the same names as `data/`. For example, Amazon helpers belong in `scripts/amazon/`. Place scripts that are not tied to a particular system directly under `scripts/`.
+Organize system-specific scripts in a subfolder named for that system, using the same names as `data/`. For example, helpers for a `billing` source belong in `scripts/billing/`. Place scripts that are not tied to a particular system directly under `scripts/`.
 
-Use descriptive filenames that identify the system and specific operation, even within a system subfolder: for example, `export_amazon_order_history.py`. For workspace-wide scripts, name the scope and operation, such as `validate_assistant_folder_links.py`. Avoid generic names such as `cleanup.py`, `utils.py`, or `helpers.py`.
+Use descriptive filenames that identify the system and specific operation, even within a system subfolder: for example, `sync_billing_invoices.py`. For workspace-wide scripts, name the scope and operation, such as `validate_assistant_folder_links.py`. Avoid generic names such as `cleanup.py`, `utils.py`, or `helpers.py`.
 
 Add a helper when a workflow repeatedly reconstructs the same mechanical operation. Add its path and purpose to `scripts/AGENTS.md`, and document invocation details in the script. Link to it from the SOP being maintained when applicable. Keep MCP server implementations in their own repositories; record how to launch or connect to them in this folder.
 

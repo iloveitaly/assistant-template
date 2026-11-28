@@ -16,7 +16,7 @@ Coding instructions for all programming languages:
 - Do not install missing system packages! Instead, ask me to install them for you.
 - If terminal commands are failing because of missing variables or commands which are unrelated to your current task, stop your work and let me know.
 - Don't worry about fixing lint errors or running lint scripts unless I specifically ask you to.
-- When implementing workarounds for tooling limitations (like using `Any` for unresolvable types) or handling non-obvious edge cases, always add a brief inline comment explaining the technical reasoning.
+- When implementing workarounds for tooling limitations or handling non-obvious edge cases, always add a brief comment explaining the technical reasoning.
 - Reserve exact-width `#`-box section separators for long files requiring organization, though they should not be necessary in the large majority of cases (separate files is generally better).
 
 Use line breaks to organize code into logical groups. Instead of:
@@ -77,7 +77,6 @@ When writing Python:
   * Add a newline after all docstrs.
 * Do not create `__init__` files unless specifically instructed
 * Use Pydantic models over dataclass or a typed dict.
-* Use SQLAlchemy for generating any SQL queries.
 * Use `cyclopts` for command line argument parsing, with Pydantic models for option validation.
 * Use `log.info("the message", the_variable=the_variable)` instead of `log.info("The message: %s", the_variable)` or `print` for logging. Configure the logger with `structlog_config` in standalone scripts.
   * Log messages should be lowercase with no leading or trailing whitespace.
