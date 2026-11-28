@@ -30,9 +30,10 @@ retrieve "$UPSTREAM_REPO/.github/copilot-instructions.md"
 retrieve "$UPSTREAM_REPO/.github/instructions/python.instructions.md"
 retrieve "$UPSTREAM_REPO/.opencode/commands/standalone-python-scripts.md"
 
-cat "$TMP_DIR/.github/copilot-instructions.md" > PYTHON.md
+# retain shared coding standards while excluding application-only instructions
+sed -f "$SCRIPT_DIR/python-instructions.sed" "$TMP_DIR/.github/copilot-instructions.md" > PYTHON.md
 echo "" >> PYTHON.md
-sed '/^---$/,/^---$/d' "$TMP_DIR/.github/instructions/python.instructions.md" >> PYTHON.md
+sed '/^---$/,/^---$/d' "$TMP_DIR/.github/instructions/python.instructions.md" | sed -f "$SCRIPT_DIR/python-instructions.sed" >> PYTHON.md
 echo "" >> PYTHON.md
-cat "$TMP_DIR/.opencode/commands/standalone-python-scripts.md" >> PYTHON.md
+sed -f "$SCRIPT_DIR/python-instructions.sed" "$TMP_DIR/.opencode/commands/standalone-python-scripts.md" >> PYTHON.md
 printf "\n<!-- END CLONED INSTRUCTIONS -->\n" >> PYTHON.md

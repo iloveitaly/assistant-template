@@ -5,12 +5,12 @@
 1. Read the rules for each system or concern you will work with. An index description tells you what a file covers; read the linked file for the actual constraints.
 2. Follow only the SOPs explicitly provided by the user. Do not search for, select, or open additional SOPs, including those referenced by another file. When no SOP is provided, work from the user's request and the relevant rules and context.
 3. Use `memories/AGENTS.md` to locate relevant context and process state. Read the relevant entries and check dates and sources before relying on information that may have changed.
-4. Before using stored data, consult `data/AGENTS.md` for the available files, their formats, source authority, and provenance. Before editing files, read any applicable directory instructions.
+4. Before using stored data, consult `data/AGENTS.md` for the available files, their formats, source authority, and provenance. Before editing files, read any applicable directory instructions. Do not create missing folders or indexes just to read them.
 
 ## System checks
 
 - Confirm that the MCPs required for the task are connected and usable before beginning work that depends on them.
-- If a required MCP is missing, disconnected, timing out, or failing, stop the dependent work early. Immediately tell the user which system failed and what you were trying to do.
+- If a required MCP is missing, disconnected, timing out, or failing, stop the dependent work early. Immediately tell the user which system failed and what you were trying to do, and conclude with `JOB_STATUS: FAILED: <reason>`.
 - Retry the intended tool once if the failure looks transient. If it still fails, report and wait.
 - Do not search for or attempt workarounds through alternate APIs, local scripts, browsers, or substitute data sources unless the user explicitly asks for one.
 
@@ -19,7 +19,7 @@
 Use the paths identified by the root `AGENTS.md`. Paths below are relative to the current project folder:
 
 ```text
-AGENTS.md            # shared instructions and links to folder indexes
+AGENTS.md            # entry point to this guide, general rules, and folder indexes
 rules/               # behavioral and system constraints
   AGENTS.md          # instructions for maintaining rule files
 memories/            # factual context and process state
@@ -32,22 +32,24 @@ data/                # non-Markdown files derived from external systems
 scripts/             # system subfolders and general-purpose helpers
   AGENTS.md          # index of available scripts
   amazon/
-    export_amazon_order_history.py
+    save_orders.py
   validate_assistant_folder_links.py
-Justfile             # setup, cleanup, wake, and scheduled commands
-cron.yml             # job names, recurrence, commands or prompts, and optional timeouts
-tmp/                 # local runtime files, including per-job locks
+Justfile             # setup, cleanup, and validation commands
+cron.yml             # scheduled job definitions (recurrence, commands or prompts, and optional timeouts)
+tmp/                 # local temporary runtime files
 ```
 
-Procedure directories may reflect the work, such as `personal-sops/`. Store system data under `data/`, with one subfolder per source system. Create a directory only when it has a file to hold; a system does not need every component shown above.
+Use `sops/` for procedures in this repository. Store system data under `data/`, with one subfolder per source system. Create a directory only when it has a file to hold; a system does not need every component shown above.
 
 ## Maintain links in `AGENTS.md`
 
-Keep the root `AGENTS.md` concise. Put shared instructions there and link to detailed rules and the indexes in `memories/AGENTS.md`, `data/AGENTS.md`, and `scripts/AGENTS.md`. Maintain each folder's inventory in its own index. SOPs are supplied with the task and do not need an index for automatic discovery.
+Keep the root `AGENTS.md` concise: link to `ASSISTANT.md`, the general rules, and the folder indexes. Maintain system-rule links in `rules/AGENTS.md` and each other folder's inventory in its own index. SOPs are supplied with the task and do not need an index for automatic discovery.
+
+When authoring SOPs or other workspace documents, omit references to `ASSISTANT.md` and other files already referenced by the applicable `AGENTS.md` files. The agent has already loaded those instructions and references. Include only additional references needed for the task.
 
 Describe each linked file's scope. For example, use “Todoist: task creation permissions and due-date defaults” as the index description, and maintain the actual permissions and defaults in the rule file.
 
-Keep an `AGENTS.md` index in each of `memories/`, `data/`, and `scripts/`. List the files and system subfolders that exist, with relative links and short descriptions of their purpose. Include both system-specific and top-level scripts in the scripts index. Update the appropriate index when adding, moving, or removing a file, and repair affected links. Keep detailed information in one authoritative place.
+Keep an `AGENTS.md` index in each of `rules/`, `memories/`, `data/`, and `scripts/`. List the files and system subfolders that exist, with relative links and short descriptions of their purpose. Include both system-specific and top-level scripts in the scripts index. Update the appropriate index when adding, moving, or removing a file, and repair affected links. Keep detailed information in one authoritative place.
 
 ## Use rules to govern your behavior
 
@@ -57,7 +59,7 @@ When maintaining rules, use one file per system or concern and follow `rules/AGE
 
 Classify information by its purpose. A birthday is a fact even though it stays the same. A recorded preference is factual context; an instruction governing how you act on that preference is a rule. When a rule depends on a stored fact, link to its authoritative location.
 
-Link from SOPs to the rules they follow. Keep rules applicable on their own, without dependencies on or indexes of particular SOPs.
+Link from SOPs to additional rules not already referenced by the applicable `AGENTS.md` files. Keep rules applicable on their own, without dependencies on or indexes of particular SOPs.
 
 ## Use memories for facts and process state
 
@@ -76,7 +78,7 @@ When asked to create or edit an SOP, use ordinary Markdown sections:
 | Section | What to record |
 |---|---|
 | Objective | The result the process produces |
-| Rules | Links to the constraints that govern the work |
+| Rules (optional) | Additional constraints or rule links not already covered by the applicable `AGENTS.md` files |
 | Scope | The work covered by the SOP once the user invokes it |
 | Inputs | Required information, sources, scope, and any saved state |
 | Actions and outputs | What changes, what is produced, and where the result goes |
@@ -88,6 +90,13 @@ When asked to create or edit an SOP, use ordinary Markdown sections:
 Define completion through results you can verify. For example, a message-review SOP can require complete retrieval of the requested interval and delivery of the review before advancing its cursor. Specify which failures leave the cursor unchanged and how to revisit unfinished work. For workflows that change an external system, explain how a retry avoids repeating actions already completed.
 
 Include only applicable sections and fields. Keep operating instructions in the Markdown body. Add frontmatter only when a concrete tool consumes metadata such as a description or system name.
+
+### Job status indicator
+
+When executing an SOP or scheduled prompt job, conclude the final response with a dedicated status line:
+
+- `JOB_STATUS: SUCCESS` when all steps completed successfully or met completion criteria, including clean checks where no actions were needed.
+- `JOB_STATUS: FAILED: <reason>` when stopping early due to a system check failure, missing or failing MCP, unrecoverable tool error, or unmet completion criteria.
 
 ### Heartbeat
 
@@ -103,9 +112,11 @@ After verifying all completion criteria and required state updates, send an HTTP
 
 ### Commit memory changes
 
-After the SOP completes and its heartbeat request finishes, commit any added, modified, or deleted files under `memories/`. If no heartbeat is configured, commit after verifying completion and state updates. A heartbeat delivery failure does not prevent committing memory updates from the completed workflow.
+Before an SOP changes memory files, capture the initial Git status and staged and unstaged diffs for `memories/`, and note any preexisting untracked files. Use that baseline to identify changes produced by this workflow.
 
-Use the commit message `Update memories`. Include only changes under `memories/`, excluding any unrelated staged files. Skip the commit when there are no changes in that directory.
+After the SOP completes and its heartbeat request finishes, commit only its added, modified, or deleted content under `memories/`. If no heartbeat is configured, commit after verifying completion and state updates. A heartbeat delivery failure does not prevent committing memory updates from the completed workflow.
+
+Use the commit message `Update memories`. Preserve unrelated staged and unstaged changes, including those in memory files; do not stage or commit the entire directory. When a workflow edits an already modified file, isolate its changes from the baseline. If they cannot be separated safely, leave that file uncommitted and report it. Skip the commit when the workflow produced no memory changes that can be committed separately.
 
 ## Store system data in `data/`
 
@@ -133,31 +144,17 @@ Keep these commands in the top-level `Justfile`:
 
 | Command | Purpose |
 |---|---|
+| `just` | List available repository commands |
 | `just setup` | Configure MCPs and other state required by the repository |
-| `just cleanup` | Remove lingering state from the repository |
-| `just initial_wake` | Run commands needed on wake, including due jobs |
-| `just cron` | Run the foreground scheduler for `cron.yml` |
+| `just cleanup` | Remove lingering caches and temporary entries in `tmp/` |
+| `just validate` | Check local Markdown links, folder inventories, naming, and cron prompt paths |
 
 Run these commands from the project root. Keep MCP registrations and client selection in `setup`, and apply registrations through `mcp-add`. Leave generated client configuration files alone. Document required environment variables and supporting processes alongside the relevant command.
 
 ## Maintain scheduled jobs in cron.yml
 
-Define jobs in the top-level `cron.yml`, keyed by a descriptive, stable job name. Each job has a `recurrence` and exactly one of `command` or `prompt`; an optional `timeout_seconds` overrides the one-hour default. Keep reusable job logic in the appropriate `scripts/` location. Launch the runner from the assistant folder. Its top-level path constants use that working directory for `cron.yml`, `data/cron/jobs.sqlite3`, and `tmp/cron/`. Commands run there in a non-interactive zsh login shell and must stay in the foreground until their work finishes. `--config` changes only the YAML file to read.
-
-`command` supplies a shell command. `prompt` references an existing markdown file, relative to the working directory or by absolute path. Prompt jobs use Antigravity (`agy`) as the default harness, running `agy --dangerously-skip-permissions --print '@/absolute/path/to/prompt.md'`. The runner passes the file reference without reading or expanding its contents. Prompt jobs share command jobs' locks, timeouts, output capture, and exit-status handling; history records the generated harness command.
-
-Supported recurrences are `hourly`, `daily`, `weekly`, `monthly`, and `yearly`. Each job is due until it succeeds in the current calendar period in America/Denver; weeks start on Monday. Missed periods coalesce into one run at the next check. Failures and timeouts remain due for the next check. Keep job commands safe to retry after partial completion.
-
-`daily` means one successful run per local calendar date, becoming due again at midnight in the configured timezone. It does not wait 24 hours after the previous run; daylight saving changes can make a calendar day 23 or 25 hours long.
-
-For `hourly`, `daily`, and `weekly`, add a positive integer `every` to group that many calendar periods; it defaults to 1. For example, `recurrence: daily` with `every: 2` runs every other local calendar day. The first attempt is due immediately and anchors the schedule to its current hour, date, or Monday-start week, without a start-date setting. Hours count real hours across DST; days and weeks follow the local calendar. The earliest attempt, including a failed attempt, preserves the anchor in SQLite across retries and restarts. Missed intervals coalesce into one run. Changing `recurrence` or `every` selects a separate schedule history; returning to a previous definition resumes that schedule's anchor. Monthly and yearly jobs use `every: 1`.
-
-Use `just cron` to run the foreground scheduler, which checks immediately and every 60 seconds using an AnyIO polling loop. Each job has at most one active task, so long-running jobs do not delay checks of other jobs. Use `just initial_wake` for a single catch-up check that waits for due jobs; the wake mechanism must call it. These commands do not install a background service or register a wake hook. Restart the scheduler after changing `cron.yml`.
-
-The runner executes different jobs in parallel and prevents overlapping runs of the same job with `flock` files in `tmp/cron/`. Do not delete these files while jobs are running. Keep SQLite run history in `data/cron/jobs.sqlite3`, outside `tmp/`; deleting it makes every job due again. Each attempt records its start, completion, command, status, exit code, stdout, and stderr. The runner also streams output to the terminal. Single-check mode returns a nonzero exit status if any executed job fails or times out; the daemon keeps checking after command failures. A workspace-wide scheduler lock prevents duplicate daemons, while wake checks can safely coexist with the daemon. SIGINT/SIGTERM stop active process groups and persist their interrupted results before releasing locks.
-
-A forced runner kill can leave an unfinished history entry without final logs. The foreground command inherits its lock; once that lock is released, a later invocation marks the abandoned attempt interrupted and retries when due. The runner does not discover or invoke SOPs independently of the configured commands.
+Keep job definitions in the top-level [cron.yml](cron.yml) and reusable job logic in `scripts/`. Each job has a stable name, a `recurrence` (with optional `every`), an optional `timeout_seconds`, and exactly one of `command` or `prompt` referencing an existing Markdown SOP. Keep configured jobs explicit; do not independently discover SOPs.
 
 ## Check your changes
 
-After maintaining these files, verify relative links and update affected indexes. Check that rules, facts, and state values each have one authoritative home, that SOPs link to their dependencies, and that source references still resolve.
+After maintaining these files, verify relative links and update affected indexes. Check that rules, facts, and state values each have one authoritative home, that SOPs include needed references beyond those in the applicable `AGENTS.md` files, and that source references still resolve.

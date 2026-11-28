@@ -19,10 +19,10 @@
 #
 # daily_review:
 #   recurrence: daily
-#   prompt: personal-sops/daily_review.md
+#   prompt: sops/daily-review.md
 #
 # alternate_day_review:
 #   recurrence: daily
 #   every: 2
-#   prompt: personal-sops/daily_review.md
+#   prompt: sops/daily-review.md
 {}

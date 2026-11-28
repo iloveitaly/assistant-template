@@ -1,3 +1,8 @@
 [tools]
 python = "latest"
 uv = "latest"
+
+# https://github.com/jo-inc/camofox-browser#environment-variables
+[env]
+CAMOFOX_INTERACTIVE = "desktop"
+BROWSER_IDLE_TIMEOUT_MS = 1200000

@@ -12,15 +12,19 @@ if [ ! -d "$EX_REPO" ]; then
     exit 1
 fi
 
-echo "Pulling ASSISTANT.md and PYTHON.md from $EX_REPO..."
-cp "$EX_REPO/ASSISTANT.md" "$ROOT_DIR/ASSISTANT.md"
+echo "Pulling core docs..."
 cp "$EX_REPO/PYTHON.md" "$ROOT_DIR/PYTHON.md"
+cp "$EX_REPO/ASSISTANT.md" "$ROOT_DIR/ASSISTANT.md"
 
-if [ -f "$EX_REPO/scripts/cron.py" ]; then
-    echo "Pulling scripts/cron.py from $EX_REPO..."
-    mkdir -p "$ROOT_DIR/scripts"
-    cp "$EX_REPO/scripts/cron.py" "$ROOT_DIR/scripts/cron.py"
-    chmod +x "$ROOT_DIR/scripts/cron.py"
-fi
+echo "Pulling maintenance scripts..."
+mkdir -p "$ROOT_DIR/scripts"
+cp "$EX_REPO/scripts/cleanup_assistant_workspace.py" "$ROOT_DIR/scripts/cleanup_assistant_workspace.py"
+cp "$EX_REPO/scripts/validate_assistant_folder_links.py" "$ROOT_DIR/scripts/validate_assistant_folder_links.py"
+chmod +x "$ROOT_DIR/scripts/"*.py
 
-echo "Done."
+echo "Pulling tests..."
+mkdir -p "$ROOT_DIR/tests"
+cp "$EX_REPO/tests/test_assistant_maintenance.py" "$ROOT_DIR/tests/test_assistant_maintenance.py"
+chmod +x "$ROOT_DIR/tests/"*.py
+
+echo "Done copying portable files."
