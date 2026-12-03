@@ -1,4 +1,4 @@
-# Configure local tokens and secrets (e.g., IMCP_CLIENT_CREDENTIAL, BEEPER_MCP_KEY) in mise.local.toml.
+# Configure local tokens and secrets (e.g., TODOIST_API_KEY, IMCP_CLIENT_CREDENTIAL, BEEPER_MCP_KEY) in mise.local.toml.
 [tools]
 python = "latest"
 uv = "latest"

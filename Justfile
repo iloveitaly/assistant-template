@@ -8,14 +8,14 @@ CLIENTS := "opencode,claude code,antigravity,codex,cursor"
 default:
     @just --list
 
-# setup prerequisites: node, uv, pnpx, browse, and the local mcp-add checkout above
+# setup prerequisites: mise, node, uv, pnpx, browse, and the local mcp-add checkout above
 # stdio MCPs also require their referenced local checkouts, apps, browser services, or paired browser extension
 # HTTP connector authentication is completed in each selected client; setup registers MCPs without starting desktop apps
 alias setup := setup-mcp
 
 # configure the repository's MCP clients
 setup-mcp:
-	{{MCP_ADD}} --name todoist --type http --url https://ai.todoist.net/mcp --scope project --clients "{{CLIENTS}}"
+	{{MCP_ADD}} --name todoist --type stdio --command "mise x -- todoist-mcp" --env "TODOIST_API_KEY=${TODOIST_API_KEY:?Set TODOIST_API_KEY before running setup}" --scope project --clients "{{CLIENTS}}"
 	{{MCP_ADD}} --name beeper --type http --url http://localhost:23373/v0/mcp --headers "Authorization=Bearer ${BEEPER_MCP_KEY}" --scope project --clients "{{CLIENTS}}"
 	{{MCP_ADD}} --name imcp --type stdio --command /Applications/iMCP.app/Contents/MacOS/imcp-server --env "IMCP_CLIENT_CREDENTIAL=${IMCP_CLIENT_CREDENTIAL:?Set IMCP_CLIENT_CREDENTIAL before running setup}" --scope project --clients "{{CLIENTS}}"
 	{{MCP_ADD}} --name superhuman-mail --type http --url https://mcp.mail.superhuman.com/mcp --scope project --clients "{{CLIENTS}}"
