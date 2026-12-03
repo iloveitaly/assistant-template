@@ -8,8 +8,8 @@ CLIENTS := "opencode,claude code,antigravity,codex,cursor"
 default:
     @just --list
 
-# setup prerequisites: node, uv, browse, and the local mcp-add checkout above
-# stdio MCPs also require their referenced local checkouts, apps, or paired browser extension
+# setup prerequisites: node, uv, pnpx, browse, and the local mcp-add checkout above
+# stdio MCPs also require their referenced local checkouts, apps, browser services, or paired browser extension
 # HTTP connector authentication is completed in each selected client; setup registers MCPs without starting desktop apps
 alias setup := setup-mcp
 
@@ -20,6 +20,7 @@ setup-mcp:
 	{{MCP_ADD}} --name imcp --type stdio --command /Applications/iMCP.app/Contents/MacOS/imcp-server --env "IMCP_CLIENT_CREDENTIAL=${IMCP_CLIENT_CREDENTIAL:?Set IMCP_CLIENT_CREDENTIAL before running setup}" --scope project --clients "{{CLIENTS}}"
 	{{MCP_ADD}} --name superhuman-mail --type http --url https://mcp.mail.superhuman.com/mcp --scope project --clients "{{CLIENTS}}"
 	{{MCP_ADD}} --name browse --type stdio --command "browse mcp" --scope project --clients "{{CLIENTS}}"
+	{{MCP_ADD}} --name camofox-browser --type stdio --command "pnpx @askjo/camofox-browser-mcp" --scope project --clients "{{CLIENTS}}"
 	{{MCP_ADD}} --name amazon-shopping --type stdio --command "uv --directory /Users/mike/Projects/mcp/amazon-shopping-mcp run --extra camoufox amazon-mcp" --env "AMAZON_BROWSER_BACKEND=camoufox" --scope project --clients "{{CLIENTS}}"
 	{{MCP_ADD}} --name costco --type stdio --command "uv --directory /Users/mike/Projects/ai/costco-mcp run costco-mcp-server" --scope project --clients "{{CLIENTS}}"
 

@@ -1,0 +1,6 @@
+# 1Password rules
+
+- **Auto-generate passwords:** Always let the 1Password CLI (`op`) generate passwords using `--generate-password` (for example, `op item create --generate-password` or `op item edit --generate-password`).
+- **Never choose passwords manually:** Never invent, pick, or manually define passwords when registering accounts or creating 1Password entries.
+- **Save before submitting:** When creating a new online account, create the 1Password item with `--generate-password` (and retrieve the generated value) before submitting the website's registration form so credentials are not lost if a later step fails.
+- **Vault selection:** Store new logins in the vault specified by the user (or `Private` when no vault is specified).

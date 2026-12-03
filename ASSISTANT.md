@@ -10,8 +10,9 @@
 ## System checks
 
 - Confirm that the MCPs required for the task are connected and usable before beginning work that depends on them.
-- If a required MCP is missing, disconnected, timing out, or failing, stop the dependent work early. Immediately tell the user which system failed and what you were trying to do, and conclude with `JOB_STATUS: FAILED: <reason>`.
-- Retry the intended tool once if the failure looks transient. If it still fails, report and wait.
+- If a required MCP server or tool is missing or disconnected at startup, wait about a minute and recheck once before failing—MCP servers can take a minute or so to come online.
+- If a required MCP is still missing, disconnected, timing out, or failing, stop the dependent work early. Immediately tell the user which system failed and what you were trying to do, and conclude with `JOB_STATUS: FAILED: <reason>`.
+- Retry the intended tool once if a failure looks transient. If it still fails, report and wait.
 - Do not search for or attempt workarounds through alternate APIs, local scripts, browsers, or substitute data sources unless the user explicitly asks for one.
 
 ## Know where information belongs
