@@ -5,7 +5,7 @@
 
 _min_copier_version: 9.4.1
 
-_answers_file: .copier/.copier-answers.yml
+_answers_file: .copier-answers.yml
 
 _jinja_extensions:
   - jinja2_shell_extension.ShellExtension
@@ -13,7 +13,7 @@ _jinja_extensions:
 _message_after_copy: |
   Next steps:
 
-    1. Configure MCP server connections in Justfile (`just setup-mcp`).
+    1. Configure local tokens in mise.local.toml and register MCP servers in Justfile (`just setup`).
     2. Run `just validate` to verify Markdown links and folder indexes.
     3. Review ASSISTANT.md and PYTHON.md for workspace architecture and coding guidelines.
 

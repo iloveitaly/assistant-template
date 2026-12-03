@@ -148,5 +148,16 @@ Declare inline dependencies.
         assert excluded not in (ROOT / "PYTHON.md").read_text()
 
 
+def test_copier_answers_file_matches_template():
+    "Keep Copier answers path aligned with root .copier-answers.yml.jinja"
+
+    copier_config = ROOT / "copier.yml"
+    if not copier_config.is_file():
+        pytest.skip("copier.yml only exists in assistant-template")
+    lines = [line.strip() for line in copier_config.read_text().splitlines()]
+    assert "_answers_file: .copier-answers.yml" in lines
+    assert (ROOT / ".copier-answers.yml.jinja").is_file()
+
+
 if __name__ == "__main__":
     raise SystemExit(pytest.main([__file__, *sys.argv[1:]]))
