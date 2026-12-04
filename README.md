@@ -33,7 +33,7 @@ Here are the key tools and features provided:
 2. **`ASSISTANT.md`**: Architectural framework and behavioral conventions for autonomous agents:
    - Behavioral governance and system constraints in `rules/`
    - Persistent facts and process state in `memories/`
-   - Procedures and workflows in `sops/`
+   - Procedures and workflows in `sops/` (including [`sops/cleanup-workspace.md`](./sops/cleanup-workspace.md) for manual workspace audits)
    - External data provenance and caches in `data/`
    - Executable helpers in `scripts/`
 3. **`PYTHON.md`**: Standalone Python scripting instructions optimized for LLM/agent code generation (PEP 723 `uv` inline metadata, `cyclopts` CLI parsing, and `pydantic` validation), filtered to omit web-app-only rules and conflicting Git commit restrictions.
@@ -45,7 +45,7 @@ Here are the key tools and features provided:
    - `just validate`: Verifies local Markdown links, folder inventories (including delegated subfolder indexes), and naming.
    - `just test-maintenance`: Verifies cleanup boundaries, document validation, and `PYTHON.md` filter rules with temporary fixtures.
 5. **`mise.toml` & `pytest.ini`**: Automatic tool version management (`python = "latest"`, `uv = "latest"`), Camofox browser MCP environment defaults, local secret isolation via gitignored `mise.local.toml`, and `pytest` discovery scoped to `tests/`.
-6. **Default rules (`rules/`)**: Shared cross-cutting and system constraints covering persistent memory/data boundaries, private data lookup limits, relative date resolution, async sub-agent turn handling ([`rules/general.md`](./rules/general.md)), end-of-task improvement proposals ([`rules/reflection.md`](./rules/reflection.md)), GUI-only browser submissions ([`rules/browser-submissions.md`](./rules/browser-submissions.md)), and 1Password CLI password generation ([`rules/onepassword.md`](./rules/onepassword.md)).
+6. **Default rules (`rules/`)**: Shared cross-cutting and system constraints covering persistent memory/data boundaries, private data lookup limits, relative date resolution, async sub-agent turn handling ([`rules/general.md`](./rules/general.md)), in-session learning proposals and `(learn)` commits ([`rules/learning.md`](./rules/learning.md)), GUI-only browser submissions ([`rules/browser-submissions.md`](./rules/browser-submissions.md)), and 1Password CLI password generation ([`rules/onepassword.md`](./rules/onepassword.md)).
 7. **Template Automation (`.copier/`)**:
    - `.copier/generate-python-instructions.sh` & `.copier/python-instructions.sed`: Downloads upstream LLM rules into an isolated temporary folder and filters out web-app-only and conflicting Git rules when generating `PYTHON.md`.
    - `.copier/copy-template.sh`: Pulls updated core files, maintenance scripts, and test suites from reference repositories.

@@ -15,6 +15,13 @@ fi
 echo "Pulling core docs..."
 cp "$EX_REPO/PYTHON.md" "$ROOT_DIR/PYTHON.md"
 cp "$EX_REPO/ASSISTANT.md" "$ROOT_DIR/ASSISTANT.md"
+if [ -f "$EX_REPO/rules/learning.md" ]; then
+    cp "$EX_REPO/rules/learning.md" "$ROOT_DIR/rules/learning.md"
+fi
+if [ -f "$EX_REPO/sops/cleanup-workspace.md" ]; then
+    mkdir -p "$ROOT_DIR/sops"
+    cp "$EX_REPO/sops/cleanup-workspace.md" "$ROOT_DIR/sops/cleanup-workspace.md"
+fi
 
 echo "Pulling maintenance scripts..."
 mkdir -p "$ROOT_DIR/scripts"

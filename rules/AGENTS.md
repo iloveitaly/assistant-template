@@ -15,6 +15,6 @@ Rules govern assistant behavior during both explicitly provided SOPs and ad-hoc 
 | File | Scope |
 |---|---|
 | [general.md](general.md) | Persistent context storage boundaries, private data lookup limits, relative date resolution, and async turn termination |
-| [reflection.md](reflection.md) | End-of-task triggers, routing rules, and approval guardrails for proposing workspace or template improvements |
+| [learning.md](learning.md) | In-session learning triggers, anti-noise exclusions, single-home routing, and apply-and-commit rules |
 | [browser-submissions.md](browser-submissions.md) | Default to `browse` (`camofox-browser` only on bot detection); GUI-only form/upload actions, non-silent handoffs, private secret staging, and tab hygiene |
 | [onepassword.md](onepassword.md) | Auto-generated passwords via `op`, save-before-submit account creation, and default vault selection |

@@ -51,11 +51,11 @@ Keep an `AGENTS.md` index in each of `rules/`, `memories/`, `data/`, and `script
 
 ## Use rules to govern your behavior
 
-Apply the relevant rules during both documented procedures and ad-hoc requests. Rules cover constraints such as ownership, permissions, formatting, update semantics, and required tool parameters.
+Apply the relevant rules during both documented procedures and ad-hoc requests. Rules cover constraints such as ownership, permissions, formatting, update semantics, verified tool quirks, and required tool parameters. Because SOPs load only when explicitly provided by the user, any system constraint, pitfall, or preference that must also apply during ad-hoc work belongs in `rules/<system>.md`, not solely inside an SOP.
 
-When maintaining rules, use one file per system or concern and follow `rules/AGENTS.md`. Write short, enforceable instructions. Keep ordered workflow steps in an SOP and factual context in memories.
+When maintaining rules, use one file per system or concern and follow `rules/AGENTS.md`. Write short, enforceable instructions stating the constraint and brief mechanism ("why") without session narrative, dates, or ticket numbers. Edit inaccurate or superseded rules in place rather than appending update notes. Keep ordered workflow steps in an SOP and factual context in memories.
 
-Classify information by its purpose. An account identifier or renewal date is a fact even though it stays the same. A recorded preference is factual context; an instruction governing how you act on that preference is a rule. When a rule depends on a stored fact, link to its authoritative location.
+Classify information by its purpose. An account identifier or renewal date is a fact even though it stays the same. A recorded preference is factual context; an instruction governing how you act on that preference is a rule. Record each item in one authoritative location rather than duplicating it across `memories/` and `rules/`. When a rule depends on a stored fact, link to its authoritative location.
 
 Link from SOPs to additional rules not already referenced by the applicable `AGENTS.md` files. Keep rules applicable on their own, without dependencies on or indexes of particular SOPs.
 
@@ -63,7 +63,9 @@ Link from SOPs to additional rules not already referenced by the applicable `AGE
 
 Use `memories/AGENTS.md` to find factual context and the current state of ongoing work. The indexed files can contain stable facts, recorded preferences, domain entities, changing circumstances, and checkpoints or cursors. Keep the facts and state values in those files; use the index to describe what each file holds.
 
-When maintaining a memory, attach sources and dates to information that may change or need verification. State when a fact was observed or confirmed. Recheck information when its age or a known change matters to the task. Label uncertainty and conflicting information, and retain enough source detail to resolve it. Keep standing behavioral instructions in rules.
+Write memory entries as declarative facts, never imperative instructions to yourself (for example, `Primary calendar is Work (confirmed 2026-12-04)` rather than `Always use the Work calendar`); imperative directives belong in `rules/`. Omit transient facts that go stale within a week unless they track an active process cursor.
+
+When maintaining a memory, attach sources and dates to information that may change or need verification. State when a fact was observed or confirmed. Recheck information when its age or a known change matters to the task. Replace or mark superseded entries in place while preserving original observation dates on unchanged facts. Label uncertainty and conflicting information, and retain enough source detail to resolve it.
 
 Treat a cursor or checkpoint as a record of completed work. When following a provided SOP, use its definition of state fields (such as `last_checked_at` or a processed record ID) and verify the required results before advancing them. Store current values in the memory and update instructions in the SOP. A reference to an owning SOP identifies the process; it does not authorize loading that SOP. Add persistent state only when the process needs it.
 
@@ -95,6 +97,8 @@ When executing an SOP, conclude the final response with a dedicated status line:
 
 - `JOB_STATUS: SUCCESS` when all steps completed successfully or met completion criteria, including clean checks where no actions were needed.
 - `JOB_STATUS: FAILED: <reason>` when stopping early due to a system check failure, missing or failing MCP, unrecoverable tool error, or unmet completion criteria.
+
+Place any end-of-task learning proposals (per `rules/learning.md`) before this final `JOB_STATUS:` line.
 
 ### Heartbeat
 
@@ -149,6 +153,30 @@ Keep these commands in the top-level `Justfile`:
 | `just test-maintenance` | Run offline regression checks for cleanup, validation, and instruction filters |
 
 Run these commands from the project root. Keep MCP registrations and client selection in `setup`, and apply registrations through `mcp-add`. Leave generated client configuration files alone. Document required environment variables and supporting processes alongside the relevant command.
+
+## Propose and commit session learnings
+
+Do not silently create or modify `rules/`, `memories/`, `sops/`, `scripts/`, or `AGENTS.md` to record incidental learnings discovered during a task. Evaluate completed work against [rules/learning.md](rules/learning.md), propose candidate updates inline at the end of the turn, and apply them only after explicit user approval.
+
+Two cases do not require a separate proposal step:
+- The user's request explicitly asks to add, update, or reorganize a rule, memory, script, or SOP.
+- An explicitly provided SOP defines process state or checkpoint updates in `memories/` as part of its execution.
+
+### Commit approved learnings
+
+Before applying an approved learning (or a direct user request to codify a learning), inspect `git status` and diffs so unrelated staged or unstaged changes are preserved. After editing the target files, updating affected `AGENTS.md` indexes, and verifying `just validate` passes, stage and commit **only** the learning changes using a `(learn)` commit scope (`docs(learn): <summary>`, or `feat(learn): <summary>` when adding a helper script under `scripts/`) with `## Learning` and `## Improvements` sections in the commit body:
+
+```text
+docs(learn): <concise summary of workspace update>
+
+## Learning
+<What happened in the session: the user correction, verified API/tool quirk, durable fact, or repeated operation that motivated the change.>
+
+## Improvements
+- <Target file path and specific rule, memory, script, SOP, or index change made.>
+```
+
+Never stage the entire repository blindly (`git add -A`). If a target file contains unrelated uncommitted changes that cannot be isolated cleanly, leave that file uncommitted and report it.
 
 ## Check your changes
 
