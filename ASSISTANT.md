@@ -166,6 +166,7 @@ Keep these commands in the top-level `Justfile`:
 | `just cleanup` | Remove lingering caches and temporary entries in `tmp/` |
 | `just validate` | Check local Markdown links, folder inventories, and naming |
 | `just test-maintenance` | Run offline regression checks for cleanup, validation, and instruction filters |
+| `just test` | Run all offline workspace tests (defaults to `test-maintenance`) |
 
 Run these commands from the project root. Keep MCP registrations and client selection in `setup`, and apply registrations through `mcp-add`. Leave generated client configuration files alone. Document required environment variables and supporting processes alongside the relevant command.
 

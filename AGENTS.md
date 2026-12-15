@@ -2,7 +2,7 @@
 
 - [ASSISTANT.md](./ASSISTANT.md): Workspace architecture, directory conventions, and agent operating instructions.
 - [PYTHON.md](./PYTHON.md): Standards and instructions for writing standalone Python scripts.
-- [rules/general.md](./rules/general.md): Cross-cutting context storage, private data lookup limits, relative date resolution, and async sub-agent turn rules.
+- [rules/general.md](./rules/general.md): Cross-cutting context storage, private data lookup limits, relative date resolution, categorized numbering, review table formatting, and async sub-agent turn rules.
 - [rules/learning.md](./rules/learning.md): In-session learning signals, exclusions, proposal routing, validation, and `(learn)` commit rules across rules, memories, guides, scripts, and SOPs.
 
 ## Folder indexes

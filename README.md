@@ -42,11 +42,13 @@ Here are the key tools and features provided:
    - `just default`: Lists available Just recipes.
    - `just setup`: Alias for `setup-mcp`.
    - `just setup-mcp`: Adds and registers MCP servers across client configurations (`opencode`, `claude code`, `antigravity`, `codex`, `cursor`) via `mcp-add`.
+   - `just camofox`: Launches the headed Camofox browser REST server (`localhost:9377`).
    - `just cleanup`: Purges workspace caches and temporary files in `tmp/`.
    - `just validate`: Verifies local Markdown links, folder inventories (including delegated subfolder indexes), and naming.
    - `just test-maintenance`: Verifies cleanup boundaries, document validation, and `PYTHON.md` filter rules with temporary fixtures.
+   - `just test`: Runs all offline workspace tests (defaults to `test-maintenance`).
 5. **`mise.toml` & `pytest.ini`**: Automatic tool version management (`python = "latest"`, `uv = "latest"`), Camofox browser MCP environment defaults, local secret isolation via gitignored `mise.local.toml`, and `pytest` discovery scoped to `tests/`.
-6. **Default rules (`rules/`)**: Shared cross-cutting and system constraints covering persistent memory/data boundaries, private data lookup limits, relative date resolution, async sub-agent turn handling ([`rules/general.md`](./rules/general.md)), in-session learning proposals and `(learn)` commits ([`rules/learning.md`](./rules/learning.md)), GUI-only browser submissions ([`rules/browser-submissions.md`](./rules/browser-submissions.md)), and 1Password CLI password generation ([`rules/onepassword.md`](./rules/onepassword.md)).
+6. **Default rules (`rules/`)**: Shared cross-cutting and system constraints covering persistent memory/data boundaries, private data lookup limits, relative date resolution, categorized numbering, line-by-line review tables, async sub-agent turn handling ([`rules/general.md`](./rules/general.md)), in-session learning proposals and `(learn)` commits ([`rules/learning.md`](./rules/learning.md)), GUI-only browser submissions ([`rules/browser-submissions.md`](./rules/browser-submissions.md)), 1Password CLI password generation ([`rules/onepassword.md`](./rules/onepassword.md)), Slack read/write tool hygiene ([`rules/slack.md`](./rules/slack.md)), and Todoist task/attachment handling ([`rules/todoist.md`](./rules/todoist.md)).
 7. **Template Automation (`.copier/`)**:
    - `.copier/generate-python-instructions.sh` & `.copier/python-instructions.sed`: Downloads upstream LLM rules into an isolated temporary folder and filters out web-app-only and conflicting Git rules when generating `PYTHON.md`.
    - `.copier/copy-template.sh`: Pulls updated core files, maintenance scripts, and test suites from reference repositories.

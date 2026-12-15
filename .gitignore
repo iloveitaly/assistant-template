@@ -5,6 +5,9 @@
 mise.local.toml
 .mise.local.toml
 
+# local MCP server checkouts/builds
+mcps/
+
 # MCP client configs
 /.agents/mcp_config.json
 /.mcp.json
@@ -20,3 +23,6 @@ mise.local.toml
 __pycache__/
 *.py[cod]
 .pytest_cache/
+
+# local Google Workspace OAuth clients and tokens
+/.gws-tokens/

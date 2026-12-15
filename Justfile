@@ -24,6 +24,10 @@ setup-mcp:
 	{{MCP_ADD}} --name amazon-shopping --type stdio --command /Users/mike/.local/bin/amazon-mcp --env "AMAZON_BROWSER_BACKEND=camoufox" --scope project --clients "{{CLIENTS}}"
 	{{MCP_ADD}} --name costco --type stdio --command /Users/mike/.local/bin/costco-mcp-server --scope project --clients "{{CLIENTS}}"
 
+# run Camofox browser server in headed (desktop window) mode
+camofox:
+    CAMOFOX_INTERACTIVE=desktop pnpm dlx --allow-build=@askjo/camofox-browser --allow-build=better-sqlite3 @askjo/camofox-browser@latest
+
 # remove local caches and temporary files
 cleanup:
     ./scripts/cleanup_assistant_workspace.py
@@ -35,3 +39,6 @@ validate:
 # verify cleanup boundaries and document validation with temporary fixtures
 test-maintenance:
     ./tests/test_assistant_maintenance.py
+
+# run all offline workspace tests
+test: test-maintenance

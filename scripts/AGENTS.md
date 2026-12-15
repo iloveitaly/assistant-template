@@ -6,6 +6,8 @@ Follow [Python guidance](../PYTHON.md) when editing Python scripts. Scripts are 
 |---|---|
 | [cleanup_assistant_workspace.py](cleanup_assistant_workspace.py) | Remove known caches and temporary files |
 | [validate_assistant_folder_links.py](validate_assistant_folder_links.py) | Check local Markdown links, inventories, and naming |
+| [slack/launch_slack_mcp.py](slack/launch_slack_mcp.py) | Validate `slack-cli` Keychain credentials against `auth.test` and launch write-only `@jtalk22/slack-mcp` |
+| [todoist/decode_mcp_image.py](todoist/decode_mcp_image.py) | Materialize a truncated Todoist MCP `view-attachment` base64 image payload to a local file in `/tmp` |
 
 ## Workspace maintenance
 
