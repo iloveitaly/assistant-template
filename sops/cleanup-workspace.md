@@ -2,7 +2,7 @@
 
 ## Objective
 
-Audit `rules/`, `memories/`, `sops/`, and `scripts/` for fragmentation, cross-folder duplication, narrative drift, and stale entries; present a numbered consolidation and pruning proposal; and apply and commit only user-approved changes with verified links and indexes.
+Audit `rules/`, `memories/`, `guides/`, `sops/`, and `scripts/` for fragmentation, cross-folder duplication, narrative drift, and stale entries; present a numbered consolidation and pruning proposal; and apply and commit only user-approved changes with verified links and indexes.
 
 ## Scope
 
@@ -10,7 +10,7 @@ Covers Markdown documents, helper scripts, and `AGENTS.md` folder inventories in
 
 ## Inputs
 
-- Folder inventories (`AGENTS.md`, `rules/AGENTS.md`, `memories/AGENTS.md`, `data/AGENTS.md`, `scripts/AGENTS.md`) and all files in `rules/`, `memories/`, `sops/`, and `scripts/`.
+- Folder inventories (`AGENTS.md`, `rules/AGENTS.md`, `memories/AGENTS.md`, `guides/AGENTS.md`, `data/AGENTS.md`, `scripts/AGENTS.md`) and all files in `rules/`, `memories/`, `guides/`, `sops/`, and `scripts/`.
 - Optional focus area from the user (for example, a specific system or folder).
 
 ## Actions and outputs
@@ -32,10 +32,10 @@ If an approved merge or move would break an unresolved reference or conflict wit
 
 ### Phase 1: Audit and dry-run proposal (read-only)
 
-1. Read all folder `AGENTS.md` indexes and every file under `rules/`, `memories/`, and `sops/`, plus docstrings/headers in `scripts/` (and local `.agents/skills/` if present).
+1. Read all folder `AGENTS.md` indexes and every file under `rules/`, `memories/`, `guides/`, and `sops/`, plus docstrings/headers in `scripts/` (and local `.agents/skills/` if present).
 2. Identify candidates across five checks:
    - **Concern fragmentation**: Multiple narrow files sharing a system or domain prefix that belong as labeled sections inside one `<system>.md` or `<concern>.md` file.
-   - **Misrouted or duplicated knowledge**: Facts/preferences duplicated across `memories/` and `rules/`; imperative directives stored in `memories/`; declarative facts stored in `rules/`; or system-wide pitfalls trapped only inside `sops/` where ad-hoc tasks never load them.
+   - **Misrouted or duplicated knowledge**: Facts/preferences duplicated across `memories/`, `guides/`, and `rules/`; imperative directives stored in `memories/` or `guides/`; declarative facts or mutable reference tables stored in `rules/`; operational playbooks cluttering the repo root; or system-wide pitfalls trapped only inside `sops/` where ad-hoc tasks never load them.
    - **Rule and memory rot**: Appended `"Update:"` notes, session/incident narratives, ticket/PR numbers in rules, blanket `"X tool does not work"` claims, or files exceeding ~200 lines that mix workflows with constraints.
    - **Stale or undated memories**: Mutable facts lacking observation dates, expired transient notes, or contradicted entries.
    - **Script extraction**: Repeated multi-line shell or parsing logic duplicated across SOPs or rules that belongs in `scripts/`.
@@ -44,6 +44,6 @@ If an approved merge or move would break an unresolved reference or conflict wit
 ### Phase 2: Apply approved changes, verify, and commit
 
 1. Capture current `git status` and diffs, and re-read each approved source and destination file before editing.
-2. Distill merged rules to `imperative constraint + one-clause why`; preserve original observation dates on surviving memory facts; rewrite any relative links in `AGENTS.md`, `rules/`, `memories/`, `sops/`, and `data/` that pointed to consolidated or removed files.
-3. Update `rules/AGENTS.md`, `memories/AGENTS.md`, and `scripts/AGENTS.md` scopes and file tables.
+2. Distill merged rules to `imperative constraint + one-clause why`; preserve original observation dates on surviving memory facts and guide references; rewrite any relative links in `AGENTS.md`, `rules/`, `memories/`, `guides/`, `sops/`, and `data/` that pointed to consolidated or removed files.
+3. Update `rules/AGENTS.md`, `memories/AGENTS.md`, `guides/AGENTS.md`, and `scripts/AGENTS.md` scopes and file tables.
 4. Run `just validate`, stage only the cleanup changes, commit with `docs(learn): <summary>` (`## Learning` and `## Improvements`), and emit `JOB_STATUS: SUCCESS`.

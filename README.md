@@ -29,10 +29,11 @@ uv tool run --with jinja2_shell_extension copier@latest copy --trust --vcs-ref=H
 
 Here are the key tools and features provided:
 
-1. **`AGENTS.md`**: Top-level entrypoint for AI coding agents linking directly to [`ASSISTANT.md`](./ASSISTANT.md), [`PYTHON.md`](./PYTHON.md), cross-cutting rules, and folder indexes (`rules/`, `memories/`, `data/`, `scripts/`).
+1. **`AGENTS.md`**: Top-level entrypoint for AI coding agents linking directly to [`ASSISTANT.md`](./ASSISTANT.md), [`PYTHON.md`](./PYTHON.md), cross-cutting rules, and folder indexes (`rules/`, `memories/`, `guides/`, `data/`, `scripts/`).
 2. **`ASSISTANT.md`**: Architectural framework and behavioral conventions for autonomous agents:
    - Behavioral governance and system constraints in `rules/`
    - Persistent facts and process state in `memories/`
+   - Living operational guides and external-system playbooks in `guides/`
    - Procedures and workflows in `sops/` (including [`sops/cleanup-workspace.md`](./sops/cleanup-workspace.md) for manual workspace audits)
    - External data provenance and caches in `data/`
    - Executable helpers in `scripts/`

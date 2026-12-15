@@ -22,7 +22,7 @@ from cyclopts import App
 
 WORKING_DIRECTORY = Path(__file__).resolve().parents[1]
 
-CACHE_FOLDERS = ("rules", "memories", "data", "sops", "scripts", "tests", "plans", ".agents")
+CACHE_FOLDERS = ("rules", "memories", "guides", "data", "sops", "scripts", "tests", "plans", ".agents")
 
 CACHE_NAMES = {".DS_Store", "__pycache__", ".pytest_cache"}
 

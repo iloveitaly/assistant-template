@@ -38,9 +38,10 @@ def write(root: Path, name: str, content: str = "keep") -> Path:
 def test_cleanup_preserves_runtime_and_user_files(tmp_path):
     kept = [
         "data/amazon/orders.jsonl",
+        "guides/vendor-pricing.md",
         "rules/calendar.md", "mcps/server/.DS_Store", ".cursor/mcp.json",
     ]
-    removed = ["tmp/export.json", "scripts/__pycache__/cache.pyc", ".pytest_cache/state", ".DS_Store"]
+    removed = ["tmp/export.json", "guides/.DS_Store", "scripts/__pycache__/cache.pyc", ".pytest_cache/state", ".DS_Store"]
     for name in kept + removed:
         write(tmp_path, name)
     cleanup.cleanup_workspace(tmp_path)
@@ -88,6 +89,7 @@ def test_validator_detects_inventory_and_naming_drift(tmp_path):
 def test_validator_supports_delegated_subfolder_indexes(tmp_path):
     write(tmp_path, "rules/AGENTS.md", "# Index\n")
     write(tmp_path, "memories/AGENTS.md", "# Index\n")
+    write(tmp_path, "guides/AGENTS.md", "# Index\n")
     write(tmp_path, "data/AGENTS.md", "[Costco](costco/AGENTS.md)\n")
     write(tmp_path, "data/costco/AGENTS.md", "[Online](online.jsonl)\n[Leak](../amazon/orders.jsonl)\n")
     write(tmp_path, "data/costco/online.jsonl", "{}\n")
@@ -101,6 +103,29 @@ def test_validator_supports_delegated_subfolder_indexes(tmp_path):
         "data/AGENTS.md: unindexed file amazon/orders.jsonl",
         "scripts/AGENTS.md: unindexed file orphan/AGENTS.md",
     ]
+
+
+def test_validator_enforces_guides_inventory_and_naming(tmp_path):
+    for folder in validator.INVENTORY_SUFFIXES:
+        write(tmp_path, f"{folder}/AGENTS.md", "# Index\n")
+    write(tmp_path, "guides/AGENTS.md", "[Vendor pricing](vendor-pricing.md)\n")
+    write(tmp_path, "guides/vendor-pricing.md", "# Vendor pricing\n")
+    write(tmp_path, "guides/Bad_Guide.md", "# Bad name\n")
+    errors = validator.validate_folder(tmp_path)
+    assert errors == [
+        "guides/Bad_Guide.md: use a lowercase, hyphenated Markdown filename",
+        "guides/AGENTS.md: unindexed file Bad_Guide.md",
+    ]
+
+
+def test_validator_allows_absent_guides_folder_but_requires_index_when_present(tmp_path):
+    for folder in validator.INVENTORY_SUFFIXES:
+        if folder != "guides":
+            write(tmp_path, f"{folder}/AGENTS.md", "# Index\n")
+    assert validator.validate_folder(tmp_path) == []
+
+    write(tmp_path, "guides/vendor-pricing.md", "# Vendor pricing\n")
+    assert validator.validate_folder(tmp_path) == ["guides/AGENTS.md: missing folder index"]
 
 
 def test_python_instructions_filter_excludes_app_rules():

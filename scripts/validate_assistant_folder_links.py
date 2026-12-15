@@ -24,14 +24,17 @@ from markdown_it import MarkdownIt
 
 WORKING_DIRECTORY = Path(__file__).resolve().parents[1]
 
-DOCUMENT_FOLDERS = ("rules", "memories", "data", "sops", "scripts", "plans", ".agents/skills")
+DOCUMENT_FOLDERS = ("rules", "memories", "guides", "data", "sops", "scripts", "plans", ".agents/skills")
 
 INVENTORY_SUFFIXES = {
     "rules": {".md"},
     "memories": {".md", ".json"},
+    "guides": {".md"},
     "data": {".md", ".json", ".jsonl"},
     "scripts": {".py", ".sh", ".swift"},
 }
+
+OPTIONAL_INVENTORY_FOLDERS = {"guides"}
 
 MARKDOWN_FILENAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\.md", re.VERBOSE)
 
@@ -94,16 +97,19 @@ def validate_folder(root: Path) -> list[str]:
         for line, target in targets:
             if not target.exists():
                 errors.append(f"{file.relative_to(root)}:{line}: missing target {target}")
-        if file.relative_to(root).parts[0] in ("rules", "memories", "sops"):
+        if file.relative_to(root).parts[0] in ("rules", "memories", "guides", "sops"):
             if file.name != "AGENTS.md" and not MARKDOWN_FILENAME.fullmatch(file.name):
                 errors.append(f"{file.relative_to(root)}: use a lowercase, hyphenated Markdown filename")
     for name, suffixes in INVENTORY_SUFFIXES.items():
-        index = root / name / "AGENTS.md"
+        folder = root / name
+        if name in OPTIONAL_INVENTORY_FOLDERS and not folder.is_dir():
+            continue
+        index = folder / "AGENTS.md"
         if not index.is_file():
             errors.append(f"{name}/AGENTS.md: missing folder index")
             continue
         indexed = indexed_files(index, targets_by_file)
-        for file in sorted((root / name).rglob("*")):
+        for file in sorted(folder.rglob("*")):
             if not file.is_file() or file == index:
                 continue
             if file.suffix not in suffixes and file.name != "AGENTS.md":

@@ -5,7 +5,8 @@
 1. Read the rules for each system or concern you will work with. An index description tells you what a file covers; read the linked file for the actual constraints.
 2. Follow only the SOPs explicitly provided by the user. Do not search for, select, or open additional SOPs, including those referenced by another file. When no SOP is provided, work from the user's request and the relevant rules and context.
 3. Use `memories/AGENTS.md` to locate relevant context and process state. Read the relevant entries and check dates and sources before relying on information that may have changed.
-4. Before using stored data, consult `data/AGENTS.md` for the available files, their formats, source authority, and provenance. Before editing files, read any applicable directory instructions. Do not create missing folders or indexes just to read them.
+4. When working with an external system, program, schema, contact directory, or pricing model, consult `guides/AGENTS.md` for maintained operational guides and check dates and sources on mutable details.
+5. Before using stored data, consult `data/AGENTS.md` for the available files, their formats, source authority, and provenance. Before editing files, read any applicable directory instructions. Do not create missing folders or indexes just to read them.
 
 ## System checks
 
@@ -25,6 +26,8 @@ rules/               # behavioral and system constraints
   AGENTS.md          # instructions for maintaining rule files
 memories/            # factual context and process state
   AGENTS.md          # index of available memories and state files
+guides/              # living operational guides and external-system playbooks
+  AGENTS.md          # index of available operational guides
 sops/                # procedures explicitly invoked by the user
 data/                # non-Markdown files derived from external systems
   AGENTS.md          # index of system data files and reading guidance
@@ -47,7 +50,7 @@ When authoring SOPs or other workspace documents, omit references to `ASSISTANT.
 
 Describe each linked file's scope. For example, use “Calendar: event ownership and scheduling defaults” as the index description, and maintain the actual permissions and defaults in the rule file.
 
-Keep an `AGENTS.md` index in each of `rules/`, `memories/`, `data/`, and `scripts/`. List the files and system subfolders that exist, with relative links and short descriptions of their purpose; a system subfolder may delegate its per-file inventory to its own `AGENTS.md` linked from the parent index. Update the appropriate index when adding, moving, or removing a file, and repair affected links. Keep detailed information in one authoritative place.
+Keep an `AGENTS.md` index in each of `rules/`, `memories/`, `guides/`, `data/`, and `scripts/`. List the files and system subfolders that exist, with relative links and short descriptions of their purpose; a system subfolder may delegate its per-file inventory to its own `AGENTS.md` linked from the parent index. Update the appropriate index when adding, moving, or removing a file, and repair affected links. Keep detailed information in one authoritative place.
 
 ## Use rules to govern your behavior
 
@@ -55,7 +58,7 @@ Apply the relevant rules during both documented procedures and ad-hoc requests. 
 
 When maintaining rules, use one file per system or concern and follow `rules/AGENTS.md`. Write short, enforceable instructions stating the constraint and brief mechanism ("why") without session narrative, dates, or ticket numbers. Edit inaccurate or superseded rules in place rather than appending update notes. Keep ordered workflow steps in an SOP and factual context in memories.
 
-Classify information by its purpose. An account identifier or renewal date is a fact even though it stays the same. A recorded preference is factual context; an instruction governing how you act on that preference is a rule. Record each item in one authoritative location rather than duplicating it across `memories/` and `rules/`. When a rule depends on a stored fact, link to its authoritative location.
+Classify information by its purpose. An account identifier or renewal date is a fact even though it stays the same. A recorded preference is factual context; an instruction governing how you act on that preference is a rule. Record each item in one authoritative location rather than duplicating it across `memories/`, `guides/`, and `rules/`. When a rule depends on a stored fact or operational reference, link to its authoritative location.
 
 Link from SOPs to additional rules not already referenced by the applicable `AGENTS.md` files. Keep rules applicable on their own, without dependencies on or indexes of particular SOPs.
 
@@ -68,6 +71,18 @@ Write memory entries as declarative facts, never imperative instructions to your
 When maintaining a memory, attach sources and dates to information that may change or need verification. State when a fact was observed or confirmed. Recheck information when its age or a known change matters to the task. Replace or mark superseded entries in place while preserving original observation dates on unchanged facts. Label uncertainty and conflicting information, and retain enough source detail to resolve it.
 
 Treat a cursor or checkpoint as a record of completed work. When following a provided SOP, use its definition of state fields (such as `last_checked_at` or a processed record ID) and verify the required results before advancing them. Store current values in the memory and update instructions in the SOP. A reference to an owning SOP identifies the process; it does not authorize loading that SOP. Add persistent state only when the process needs it.
+
+## Use guides for domain playbooks and references
+
+Use `guides/AGENTS.md` for maintained, reusable operational knowledge about external systems, programs, schemas, contacts, thresholds, IVR shortcuts, and pricing comparisons (`guides/<domain>.md`).
+
+Keep `guides/` distinct from the neighboring folders:
+- Put short, always-enforced behavioral constraints and verified tool quirks in `rules/`.
+- Put dated personal or account facts, recorded preferences, and workflow cursors in `memories/`.
+- Put third-party source material such as books, transcripts, or product catalogs in an optional `content/` folder, and non-Markdown system exports in `data/`.
+- Put ordered step-by-step procedures run only when explicitly invoked in `sops/`.
+
+Use one lowercase, hyphenated filename per domain in `guides/`, date mutable thresholds, contacts, and policies with sources, link to `rules/` and `memories/` rather than duplicating them, and index every guide in `guides/AGENTS.md`.
 
 ## Follow and maintain SOPs
 
@@ -156,10 +171,10 @@ Run these commands from the project root. Keep MCP registrations and client sele
 
 ## Propose and commit session learnings
 
-Do not silently create or modify `rules/`, `memories/`, `sops/`, `scripts/`, or `AGENTS.md` to record incidental learnings discovered during a task. Evaluate completed work against [rules/learning.md](rules/learning.md), propose candidate updates inline at the end of the turn, and apply them only after explicit user approval.
+Do not silently create or modify `rules/`, `memories/`, `guides/`, `sops/`, `scripts/`, or `AGENTS.md` to record incidental learnings discovered during a task. Evaluate completed work against [rules/learning.md](rules/learning.md), propose candidate updates inline at the end of the turn, and apply them only after explicit user approval.
 
 Two cases do not require a separate proposal step:
-- The user's request explicitly asks to add, update, or reorganize a rule, memory, script, or SOP.
+- The user's request explicitly asks to add, update, or reorganize a rule, memory, guide, script, or SOP.
 - An explicitly provided SOP defines process state or checkpoint updates in `memories/` as part of its execution.
 
 ### Commit approved learnings
@@ -173,11 +188,11 @@ docs(learn): <concise summary of workspace update>
 <What happened in the session: the user correction, verified API/tool quirk, durable fact, or repeated operation that motivated the change.>
 
 ## Improvements
-- <Target file path and specific rule, memory, script, SOP, or index change made.>
+- <Target file path and specific rule, memory, guide, script, SOP, or index change made.>
 ```
 
 Never stage the entire repository blindly (`git add -A`). If a target file contains unrelated uncommitted changes that cannot be isolated cleanly, leave that file uncommitted and report it.
 
 ## Check your changes
 
-After maintaining these files, verify relative links and update affected indexes. Check that rules, facts, and state values each have one authoritative home, that SOPs include needed references beyond those in the applicable `AGENTS.md` files, and that source references still resolve.
+After maintaining these files, verify relative links and update affected indexes. Check that rules, facts, operational references, and state values each have one authoritative home, that SOPs include needed references beyond those in the applicable `AGENTS.md` files, and that source references still resolve.
