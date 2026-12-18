@@ -22,7 +22,6 @@ setup-mcp:
 	{{MCP_ADD}} --name browse --type stdio --command "browse mcp" --scope project --clients "{{CLIENTS}}"
 	{{MCP_ADD}} --name camofox-browser --type stdio --command "mise x -- camofox-browser-mcp" --scope project --clients "{{CLIENTS}}"
 	{{MCP_ADD}} --name amazon-shopping --type stdio --command /Users/mike/.local/bin/amazon-mcp --env "AMAZON_BROWSER_BACKEND=camoufox" --scope project --clients "{{CLIENTS}}"
-	{{MCP_ADD}} --name costco --type stdio --command /Users/mike/.local/bin/costco-mcp-server --scope project --clients "{{CLIENTS}}"
 
 # run Camofox browser server in headed (desktop window) mode
 camofox:
