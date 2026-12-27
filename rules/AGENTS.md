@@ -17,6 +17,8 @@ Rules govern assistant behavior during both explicitly provided SOPs and ad-hoc 
 | [general.md](general.md) | Persistent context storage boundaries, private data lookup limits, relative date resolution, categorized numbering, line-by-line review tables, and async turn termination |
 | [learning.md](learning.md) | In-session learning triggers, anti-noise exclusions, single-home routing, and apply-and-commit rules |
 | [browser-submissions.md](browser-submissions.md) | Default to `browse` (`camofox-browser` only on bot detection); GUI-only form/upload actions, non-blocking CLI handoffs, UTF-8 secret staging, and tab hygiene |
-| [onepassword.md](onepassword.md) | Auto-generated passwords via `op`, save-before-submit account creation, and default vault selection |
+| [buzz.md](buzz.md) | Buzz CLI GFM formatting constraints, channel/thread reading, agent `@mention` paging, and post-restart retry rules |
+| [google-drive.md](google-drive.md) | macOS DriveFS `dataless` file hydration, `gwscli` base64 upload limits, and browser upload staging |
+| [onepassword.md](onepassword.md) | Explicit `--account` selection, auto-generated passwords via `op`, save-before-submit account creation, and default vault selection |
 | [slack.md](slack.md) | Read/write split between `slack-cli` and write-only Slack MCP wrapper, workspace targeting, and credential hygiene |
 | [todoist.md](todoist.md) | Explicit-only task creation, bullet comments, Beeper deep links, and MCP attachment inspection/image decoding |

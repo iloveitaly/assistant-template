@@ -11,7 +11,7 @@ Propose an update after delivering the task result **only** when at least one of
 - **Verified system or tool gotcha**: Completing the work uncovered a non-obvious API/MCP behavior, API version split, required parameter, rate/pagination limit, billing gate, or setup prerequisite that took multiple attempts to diagnose and was verified to work.
 - **Grounded durable fact or standing preference**: The user stated a durable fact (entity, account, environment convention) or explicitly marked a preference as standing (*"always"*, *"from now on"*, *"by default"*, *"remember"*).
 - **Repeated mechanical work or reusable workflow**: Two or more temporary commands or scripts performed the same deterministic operation, or an ad-hoc multi-step procedure emerged that warrants a helper script or SOP.
-- **Upstream template or shared-skill gap**: The improvement generalizes across workspaces and belongs upstream in `assistant-template` or a shared `.agents/skills/` skill rather than only in this repository.
+- **Upstream template or shared-skill gap**: The improvement generalizes across repositories or workspaces and belongs upstream in a project/workspace template (such as `iloveitaly/python-package-template`, `iloveitaly/python-starter-template`, or `iloveitaly/assistant-template`) or a shared `.agents/skills/` skill (`iloveitaly/ai-skills`) rather than only in this repository.
 
 ## Exclusions (do not propose)
 

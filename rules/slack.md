@@ -11,7 +11,7 @@ Rules for reading from and posting to Slack across MCP servers and `slack-cli`.
 - **Explicit workspace targeting with `slack-cli`**:
   - Always pass `-w <workspace>` and `--json` for structured output.
   - Convert Slack permalink message IDs (`.../archives/<CHANNEL>/p<10digits><6digits>`) to `<10digits>.<6digits>` when passing `-t` to `slack-cli read`.
-  - If `slack-cli` fails due to expired credentials or missing Keychain access, stop and report rather than falling back to browsers or ad-hoc API scripts.
+  - If `slack-cli` fails due to expired credentials or missing macOS Keychain access (for example, `SecItemCopyMatching failed with OSStatus -50` inside a restricted terminal sandbox), stop and report rather than falling back to browsers or ad-hoc API scripts.
 - **Credential hygiene and refresh**:
   - Never write Slack tokens or cookies into MCP configuration files or command arguments.
   - Refresh expired credentials with `slack-cli auth refresh`, then restart any running MCP process to pick up the new Keychain bundle; never invoke the MCP's Chrome token-refresh tool (`slack_refresh_tokens`).
