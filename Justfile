@@ -21,7 +21,6 @@ setup-mcp:
 	{{MCP_ADD}} --name superhuman-mail --type http --url https://mcp.mail.superhuman.com/mcp --scope project --clients "{{CLIENTS}}"
 	{{MCP_ADD}} --name browse --type stdio --command "browse mcp" --scope project --clients "{{CLIENTS}}"
 	{{MCP_ADD}} --name camofox-browser --type stdio --command "mise x -- camofox-browser-mcp" --scope project --clients "{{CLIENTS}}"
-	{{MCP_ADD}} --name amazon-shopping --type stdio --command /Users/mike/.local/bin/amazon-mcp --env "AMAZON_BROWSER_BACKEND=camoufox" --scope project --clients "{{CLIENTS}}"
 
 # run Camofox browser server in headed (desktop window) mode
 camofox:
