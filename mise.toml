@@ -1,4 +1,5 @@
 # Configure local tokens and secrets (e.g., TODOIST_API_KEY, IMCP_CLIENT_CREDENTIAL, BEEPER_ACCESS_TOKEN) in mise.local.toml.
+# Document each 1Password-backed env var's op:// reference (never resolved values) as a comment here too so mise.local.toml can be regenerated if wiped.
 [tools]
 python = "latest"
 uv = "latest"
